@@ -4,3 +4,8 @@ Thumbs.db
 .vscode/
 .idea/
 *.tmp
+
+# Generated site and local Python environment
+/site/
+.venv/
+__pycache__/

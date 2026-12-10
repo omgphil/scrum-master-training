@@ -20,4 +20,4 @@ Example: a team's last four Sprints delivered 30, 35, 25 and 30 points. Its aver
 
 Example improvement experiment: inspect recurring deployment failures, test a new pipeline check for two Sprints, and compare the frequency and recovery time of failures against the previous period. Consider other changes that may affect the results.
 
-[Return to README](../README.md)
+[Return to home](../index.md)

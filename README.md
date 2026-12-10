@@ -1,63 +1,50 @@
 # CSM Training
 
-A Git-ready study repository for Certified ScrumMaster (CSM) preparation and internal development-team training.
+A Markdown-based CSM study and training website, powered by Material for MkDocs and GitHub Pages.
 
-**Start here: [Quick-reference cheat sheet](CSM-Cheat-Sheet.md).** It is self-contained and searchable. Use the topic guides for deeper review and the practice exams to test understanding.
+- [Training home](docs/index.md)
+- [Exam cheat sheet](docs/CSM-Cheat-Sheet.md)
+- [Official references](docs/References.md)
 
-## Exam format
+## Publish on GitHub (no local Python required)
 
-| Item | Detail |
-| --- | --- |
-| Questions | 50 multiple-choice |
-| Time | 60 minutes |
-| Passing score | 37/50 (74%) |
-| Study target | 45/50 (90%), suggested |
-| Course | Approved CSM course required for certification |
-| Open book | Scrum Alliance permits the Scrum Guide and training materials provided during the course; confirm other resources with your exam instructions |
+1. Extract the archive into your repository working directory (where `.git` is located). If upgrading the earlier layout, move the old root training folders and files into `docs/` or remove the old copies after confirming your edits are preserved. Do not remove `.git`.
+2. Ensure the default branch is `main` (or update both branch references in `.github/workflows/deploy.yml`). Commit and push the files, including the hidden `.github` folder.
+3. In the GitHub repository, open **Settings → Pages → Build and deployment → Source → GitHub Actions**. Select GitHub Actions, not Deploy from a branch. If Pages is unavailable, check repository visibility, plan, and administrator permissions.
+4. Open **Actions → Build and deploy CSM training site → Run workflow** on `main`. The first push may have failed before Pages was enabled; rerun after configuration.
+5. After the green deployment, open **Settings → Pages** and copy the published URL. Normally it is `https://USERNAME.github.io/REPOSITORY/`.
 
-Source: [Scrum Alliance exam information](https://support.scrumalliance.org/hc/en-us/articles/208753776-What-to-expect-from-the-Certified-ScrumMaster-CSM-test) and [preparation guidance](https://support.scrumalliance.org/hc/en-us/articles/7372447688731-How-to-prepare-for-the-Certified-ScrumMaster-CSM-test), checked 2026-12-10.
+GitHub installs Python and MkDocs, builds the site and publishes it on every subsequent push to `main`. No local installation, personal access token or `gh-pages` branch is needed. GitHub Pages is generally public; do not commit confidential company materials, credentials or exam dumps.
 
-## Study guide
+## Update the training content
 
-| Topic | File |
-| --- | --- |
-| Agile values and principles | [Agile Manifesto](Study-Guide/Agile-Manifesto.md) |
-| Theory, pillars and values | [Scrum fundamentals](Study-Guide/Scrum-Fundamentals.md) |
-| Timeboxes, event purposes, attendees | [Scrum events](Study-Guide/Scrum-Events.md) |
-| Who does what | [Scrum accountabilities](Study-Guide/Scrum-Accountabilities.md) |
-| Artifacts, goals and quality | [Scrum artifacts](Study-Guide/Scrum-Artifacts.md) |
-| Required vs. complementary | [Scrum practices](Study-Guide/Scrum-Practices.md) |
-| Coaching and facilitation | [Scrum Master leadership](Study-Guide/Scrum-Master-Leadership.md) |
-| Metrics and engineering | [Agile metrics](Study-Guide/Agile-Metrics.md) |
+Edit Markdown under `docs/`, then commit and push. If adding a page, add it to `nav` in `mkdocs.yml` to expose it in the sidebar. Answer keys are separate pages, not interactive grading; search can include answers.
 
-## Practice exams
+```bash
+git add .
+git commit -m "docs: publish CSM training website"
+git push
+```
 
-Each exam contains 50 original multiple-choice questions. Answers are stored separately. Questions are shuffled across topics; correct option positions are balanced.
+## Optional local preview
 
-| Exam | Focus | Questions | Answers |
-| --- | --- | --- | --- |
-| 01 | Fundamentals | [Start](Practice-Exams/Exam-01.md) | [Answer key](Answer-Keys/Exam-01-Answers.md) |
-| 02 | Applied Scrum scenarios | [Start](Practice-Exams/Exam-02.md) | [Answer key](Answer-Keys/Exam-02-Answers.md) |
-| 03 | Mixed review and exam traps | [Start](Practice-Exams/Exam-03.md) | [Answer key](Answer-Keys/Exam-03-Answers.md) |
+Only for those who want to preview before pushing; requires Python 3.11 or newer.
 
-Use the [blank answer sheet](Practice-Exams/Answer-Sheet.md). Review the explanations after completing each exam. Record weak topics and retest after studying. These are not official or previously administered exam questions; the live question bank and exact topic weighting were not available.
+```bash
+python -m pip install -r requirements.txt
+python -m mkdocs serve
+```
 
-## Team workshops
+Open `http://127.0.0.1:8000/`. The generated `site/` folder is ignored by Git.
 
-| Exercise | Duration |
-| --- | --- |
-| [Empiricism and values](Scenarios/Empiricism-and-Values.md) | 25 min |
-| [Sprint Planning](Scenarios/Sprint-Planning.md) | 30 min |
-| [Conflict resolution](Scenarios/Conflict-Resolution.md) | 20 min |
-| [Quality and deployment](Scenarios/Quality-and-Deployment.md) | 30 min |
-| [Common exam traps](Scenarios/Common-Exam-Traps.md) | 15 min review |
+## Multiple projects
 
-## Maintenance
+Use a separate repository and Pages configuration for each unrelated project. Each has its own URL and workflow. The deployed site URL is obtained from GitHub Pages automatically.
 
-- Keep the cheat sheet self-contained for fast lookup; update relevant study guides when a rule changes.
-- Add personal [course notes](Course-Notes/README.md) separately from framework rules.
-- Verify ambiguous questions against [official references](References.md).
-- Keep answers and questions synchronized if you edit a mock exam.
-- Use meaningful Git commits. The archive contains no Git history or remote configuration.
+## References
 
-This repository supplements approved CSM training and is not affiliated with or endorsed by Scrum Alliance.
+- [GitHub Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+- [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/)
+- [Training references](docs/References.md)
+
+The mock exams are original educational practice questions, not official or previously administered CSM exam questions. Material for MkDocs is scheduled to reach end of life on May 5, 2027, according to its maintainers; consider migrating to its successor Zensical for long-term maintenance.

@@ -1,6 +1,6 @@
 # Mock Exam 02 — Applied Scrum scenarios
 
-[Back to repository](../README.md) · [Cheat sheet](../CSM-Cheat-Sheet.md)
+[Back to repository](../index.md) · [Cheat sheet](../CSM-Cheat-Sheet.md)
 
 **50 questions · 60 minutes · one best answer per question · pass target: 37/50 (74%).**
 
