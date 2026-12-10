@@ -60,14 +60,4 @@ Use the [blank answer sheet](Practice-Exams/Answer-Sheet.md). Review the explana
 - Keep answers and questions synchronized if you edit a mock exam.
 - Use meaningful Git commits. The archive contains no Git history or remote configuration.
 
-## Suggested first commit
-
-Copy the contents of this folder into your Git working directory. If you have already initialized the repository, skip `git init`.
-
-```bash
-git init
-git add .
-git commit -m "docs: initialize CSM training repository"
-```
-
 This repository supplements approved CSM training and is not affiliated with or endorsed by Scrum Alliance.
